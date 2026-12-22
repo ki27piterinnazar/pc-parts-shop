@@ -1,6 +1,6 @@
 # Демонстрація рівнів ізоляції
 
-Скрипт – `sql/demo_isolation.sql`. Результати нижче отримано 22.12.2026 на локальному PostgreSQL 16 у двох паралельних сесіях. **У Neon треба повторити у двох вкладках і додати в записку власні скриншоти.**
+Скрипт – `sql/demo_isolation.sql`. Результати нижче отримано 22.12.2026 на локальному PostgreSQL 16 у двох паралельних сесіях. Сценарій 3 того ж дня повторено в Neon (PostgreSQL 18) у двох вкладках SQL Editor, результат той самий.
 
 ## Результати
 
@@ -14,6 +14,18 @@
 | 4. Двоє оплачують те саме замовлення на 100 | `REPEATABLE READ` | **сплачено 200** |
 | | `SERIALIZABLE` | сплачено 100, друга сесія: `40001 … read/write dependencies` |
 | 5. Справжній `place_order` з `FOR UPDATE` | `READ COMMITTED` | друга сесія чекає й отримує «Недостатньо товару» |
+
+## Сценарій 3 у Neon
+
+`READ COMMITTED` – одну відеокарту продано двічі:
+
+![Продано 2](img/izoliatsiia-read-committed.png)
+
+`REPEATABLE READ` – друга сесія отримує помилку, продано одну:
+
+![Помилка 40001](img/izoliatsiia-repeatable-read-error.png)
+
+![Продано 1](img/izoliatsiia-repeatable-read.png)
 
 ## Чому так
 
