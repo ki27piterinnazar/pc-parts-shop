@@ -7,3 +7,4 @@
 | 2026-12-22 | Claude | характеристики й сумісність товарів (БП-14, БП-15, З-7), `sql/01_schema.sql`, чотири діаграми, `docs/normalizatsiia.md` | _заповнити після перевірки_ |
 | 2026-12-22 | Claude | `02_seed.sql`, `03_functions.sql`, `04_triggers.sql`, `tests.sql`; розгортання в Neon через конектор | _заповнити після перевірки_ |
 | 2026-12-22 | Claude | `05_views.sql`–`08_queries.sql`, `tests_roles.sql`, заміри в `docs/indeksy.md`; права `SECURITY DEFINER` і перевірка повернень у `03`–`04` | _заповнити після перевірки_ |
+| 2026-12-22 | Claude | `demo_isolation.sql`, `demo.sql`, `docs/izoliatsiia.md` | _заповнити після перевірки_ |
