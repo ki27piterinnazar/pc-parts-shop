@@ -1,0 +1,14 @@
+# Паролі й рядки підключення
+.env
+.env.*
+*.pem
+.pgpass
+
+# Дампи бази
+*.dump
+*.backup
+
+# Тимчасові файли Word і системи
+~$*
+.DS_Store
+Thumbs.db
