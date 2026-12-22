@@ -7,11 +7,11 @@
 
 ## Стан
 
-Етап 1: аналіз предметної області (чернетка в `docs/analiz.md`). Скриптів бази, діаграм і записки ще немає.
+Готові аналіз (`docs/analiz.md`), нормалізація (`docs/normalizatsiia.md`), діаграми та схема (`sql/01_schema.sql`). Далі: тестові дані, тригери, функції, запити й записка.
 
 ## Де що лежить
 
-- `docs/` – аналіз; далі тут будуть `zapyska.docx`, `zapyska.pdf` і `prezentatsiia.pdf`
+- `docs/` – аналіз і нормалізація; далі тут будуть `zapyska.docx`, `zapyska.pdf` і `prezentatsiia.pdf`
 - `diagrams/` – ER, use case, послідовність (Mermaid)
 - `sql/` – `01_schema.sql` … `08_queries.sql` і `demo.sql`
 - `reports/` – щотижневі звіти, шаблон у `reports/TEMPLATE.md`
@@ -19,7 +19,7 @@
 
 ## Як розгорнути базу з нуля
 
-Команда запрацює, коли в `sql/` з'являться скрипти:
+Поки що команда створює лише таблиці, решту скриптів буде додано:
 
 ```bash
 for f in sql/0*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f" || break; done

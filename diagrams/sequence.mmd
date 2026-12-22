@@ -1,0 +1,28 @@
+sequenceDiagram
+  actor C as Покупець
+  participant E as SQL-редактор
+  participant P as Процедура place_order
+  participant DB as Таблиці PostgreSQL
+  participant TR as Тригер trg_apply_stock_movement
+  C->>E: замовити товари, обрати спосіб оплати
+  E->>P: CALL place_order(...)
+  Note over P,TR: одна транзакція
+  P->>DB: INSERT INTO customer_order (статус new)
+  loop кожен товар, у порядку product_id
+    P->>DB: SELECT price, stock_qty ... FOR UPDATE
+    Note right of DB: інший покупець цього товару чекає
+    DB-->>P: ціна і залишок
+    alt товару бракує (БП-3)
+      P-->>E: RAISE EXCEPTION
+      Note over E,DB: ROLLBACK – немає ні замовлення, ні змін залишку
+      E-->>C: помилка: товару недостатньо
+    else товару досить
+      P->>DB: INSERT INTO order_item (ціна на цей момент, БП-5)
+      P->>DB: INSERT INTO stock_movement (sale)
+      DB->>TR: AFTER INSERT
+      TR->>DB: UPDATE product: зменшити stock_qty (БП-10)
+    end
+  end
+  P-->>E: CALL
+  Note over E,DB: COMMIT – блокування знято
+  E-->>C: замовлення прийнято
