@@ -1,4 +1,6 @@
 -- 03_functions.sql – функції й процедури магазину.
+-- SECURITY DEFINER: код працює з правами власника, тому ролі з 07_roles.sql можуть викликати процедуру,
+-- не маючи прямого доступу до таблиць. Сталий search_path не дає підмінити таблиці чужими.
 
 -- Вартість замовлення: у таблиці не зберігається, а рахується з позицій.
 CREATE OR REPLACE FUNCTION order_total(p_order_id int) RETURNS numeric
@@ -17,7 +19,7 @@ $$;
 -- а bool_and вимагає, щоб воно знайшлося для всіх таких характеристик.
 CREATE OR REPLACE FUNCTION compatible_products(p_product_id int)
 RETURNS TABLE (product_id int, category text, name text, price numeric, stock_qty int)
-LANGUAGE sql STABLE AS $$
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp AS $$
   WITH matched AS (
     SELECT other.product_id, mine.attribute_id, bool_or(mine.value = other.value) AS ok
     FROM product_attribute mine
@@ -42,7 +44,7 @@ $$;
 CREATE OR REPLACE PROCEDURE place_order(
   p_customer_id int, p_payment_method text, p_address text,
   p_product_ids int[], p_quantities int[], INOUT p_order_id int DEFAULT NULL)
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $$
 DECLARE
   v_item  record;
   v_name  text;
@@ -85,7 +87,7 @@ $$;
 -- Видача замовлення (БП-13): для оплати при отриманні приймає решту суми, потім ставить delivered.
 -- Обидві дії – в одній транзакції.
 CREATE OR REPLACE PROCEDURE confirm_delivery(p_order_id int, p_instrument text DEFAULT 'cash')
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $$
 DECLARE
   v_method text;
   v_due    numeric;

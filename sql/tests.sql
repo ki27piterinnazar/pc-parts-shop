@@ -1,6 +1,6 @@
 -- tests.sql – перевірка бізнес-правил. У розгортання не входить.
 -- Наприкінці навмисно викликає помилку: вона скасовує всі зміни, а в її тексті – результат.
--- Успіх: «ТЕСТИ: 24 пройдено, 0 провалено».
+-- Успіх: «ТЕСТИ: 25 пройдено, 0 провалено».
 DO $$
 DECLARE
   t      text[];
@@ -27,6 +27,7 @@ BEGIN
     ['БП-5 зміна ціни позиції',   format('UPDATE order_item SET unit_price = 1 WHERE customer_order_id = %s', a)],
     ['БП-6 new → delivered',      format('UPDATE customer_order SET status = ''delivered'' WHERE customer_order_id = %s', b)],
     ['БП-6 одразу shipped',       format('INSERT INTO customer_order (customer_id, payment_method, status, delivery_address) VALUES (%s, ''prepaid'', ''shipped'', ''x'')', cust)],
+    ['БП-7 повернення без скасування', format('INSERT INTO stock_movement (product_id, movement_type, quantity, customer_order_id) VALUES (%s, ''return'', 1, %s)', p, b)],
     ['БП-8 товар не отримано',    format('INSERT INTO review (customer_id, product_id, rating) VALUES (%s, %s, 5)', cust, p)],
     ['БП-9 переплата',            format('INSERT INTO payment (customer_order_id, amount, instrument) VALUES (%s, order_total(%s) + 1, ''card'')', a, a)],
     ['БП-10 залишок напряму',     format('UPDATE product SET stock_qty = 999 WHERE product_id = %s', p)],
