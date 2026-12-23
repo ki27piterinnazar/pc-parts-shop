@@ -8,3 +8,4 @@
 | 2026-12-22 | Claude | `02_seed.sql`, `03_functions.sql`, `04_triggers.sql`, `tests.sql`; розгортання в Neon через конектор | Напряму робота з ШІ |
 | 2026-12-22 | Claude | `05_views.sql`–`08_queries.sql`, `tests_roles.sql`, заміри в `docs/indeksy.md`; права `SECURITY DEFINER` і перевірка повернень у `03`–`04` | Оглянуто і підтверджено |
 | 2026-12-22 | Claude | `demo_isolation.sql`, `demo.sql`, `docs/izoliatsiia.md` | Ідея демонстрації роботи проекту реалізована |
+| 2026-12-22 | Claude | перевірка наповнення та форматування записки | Допомога ШІ |
