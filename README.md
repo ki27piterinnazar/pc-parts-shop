@@ -7,11 +7,11 @@
 
 ## Стан
 
-Готові аналіз (`docs/analiz.md`), нормалізація (`docs/normalizatsiia.md`), діаграми й усі скрипти бази (`01`–`08`). Сценарій захисту – `sql/demo.sql`, теоретичне питання – `sql/demo_isolation.sql` і `docs/izoliatsiia.md`. Далі: записка й презентація.
+Готові аналіз (`docs/analiz.md`), нормалізація (`docs/normalizatsiia.md`), діаграми й усі скрипти бази (`01`–`08`). Сценарій захисту – `sql/demo.sql`, теоретичне питання – `sql/demo_isolation.sql` і `docs/izoliatsiia.md`. Чернетка записки – `docs/zapyska.docx` і `docs/zapyska.pdf`. Далі: редагування записки й презентація.
 
 ## Де що лежить
 
-- `docs/` – аналіз і нормалізація; далі тут будуть `zapyska.docx`, `zapyska.pdf` і `prezentatsiia.pdf`
+- `docs/` – записка, аналіз, нормалізація, заміри індексів, ізоляція; далі тут буде `prezentatsiia.pdf`
 - `diagrams/` – ER, use case, послідовність (Mermaid)
 - `sql/` – `01_schema.sql` … `08_queries.sql` і `demo.sql`
 - `reports/` – щотижневі звіти, шаблон у `reports/TEMPLATE.md`

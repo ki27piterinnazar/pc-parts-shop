@@ -8,3 +8,4 @@
 | 2026-12-22 | Claude | `02_seed.sql`, `03_functions.sql`, `04_triggers.sql`, `tests.sql`; розгортання в Neon через конектор | _заповнити після перевірки_ |
 | 2026-12-22 | Claude | `05_views.sql`–`08_queries.sql`, `tests_roles.sql`, заміри в `docs/indeksy.md`; права `SECURITY DEFINER` і перевірка повернень у `03`–`04` | _заповнити після перевірки_ |
 | 2026-12-22 | Claude | `demo_isolation.sql`, `demo.sql`, `docs/izoliatsiia.md` | _заповнити після перевірки_ |
+| 2026-12-23 | Claude | чернетка пояснювальної записки (`docs/zapyska.docx`) за шаблоном моєї попередньої записки | _заповнити після редагування_ |
